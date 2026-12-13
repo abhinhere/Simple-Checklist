@@ -249,12 +249,16 @@
       background: rgba(232, 162, 86, 0.28);
     }
 
+    .section-daily .period-nav-row {
+      margin: 18px 0 10px;
+    }
+
     /* Weekly Day Selector Strip */
     .week-strip {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 6px;
-      margin-bottom: 16px;
+      margin-bottom: 0;
     }
 
     .day-pill {
@@ -1310,36 +1314,18 @@
         <h2 id="dailyHeading" class="section-title">Daily Habits</h2>
       </div>
 
-      <!-- Week Navigation Bar -->
-      <div class="period-nav-row">
-        <button class="nav-btn" id="prevWeekBtn" aria-label="Previous week" title="Previous week">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-            stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-        </button>
-        <div class="period-nav-center">
-          <span class="period-label" id="weekRangeLabel">Loading week…</span>
-          <button class="jump-today-btn" id="todayWeekBtn" style="display:none;" title="Jump back to current week">This
-            Week</button>
-        </div>
-        <button class="nav-btn" id="nextWeekBtn" aria-label="Next week" title="Next week">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-            stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
-      </div>
-
-      <!-- 7-Day Selector Strip -->
-      <div class="week-strip" id="weekStrip">
-        <!-- Generated via JS -->
-      </div>
-
-      <!-- View Switcher (Habit Tracker Grid vs Daily Check-in) -->
+      <!-- View Switcher (Daily Check-in vs Habit Tracker Grid) -->
       <div class="view-control-row">
         <div class="view-switcher" role="tablist">
-          <button class="view-btn active" id="tabTrackerView" role="tab" aria-selected="true">
+          <button class="view-btn active" id="tabChecklistView" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>Daily Check-in</span>
+          </button>
+          <button class="view-btn" id="tabTrackerView" role="tab" aria-selected="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
               stroke-linejoin="round">
               <rect x="3" y="3" width="7" height="7"></rect>
@@ -1349,38 +1335,14 @@
             </svg>
             <span>Habit Tracker</span>
           </button>
-          <button class="view-btn" id="tabChecklistView" role="tab" aria-selected="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-              stroke-linejoin="round">
-              <polyline points="9 11 12 14 22 4"></polyline>
-              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-            </svg>
-            <span>Daily Check-in</span>
-          </button>
         </div>
         <div class="tracker-stat-item" id="quickStreakBadge">
           <span id="quickStreakText">Streak: …</span>
         </div>
       </div>
 
-      <!-- VIEW A: Weekly Habit Tracker Matrix Container (Default) -->
-      <div id="trackerViewContainer">
-        <div class="tracker-matrix-card">
-          <div class="tracker-stats-strip">
-            <div class="tracker-stat-item">Week Progress: <strong id="matrixWeekProgress">0%</strong></div>
-            <div class="tracker-stat-item">Done: <strong id="matrixDoneCount">0/0</strong></div>
-            <div class="tracker-stat-item">Overall Streak: <strong id="matrixStreakCount">0 days 🔥</strong></div>
-          </div>
-          <div class="tracker-table-wrap" id="trackerTableWrap">
-            <table class="tracker-table" id="trackerMatrixTable">
-              <!-- Rendered by JS -->
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- VIEW B: Daily Check-in Container -->
-      <div id="checklistViewContainer" style="display:none;">
+      <!-- VIEW A: Daily Check-in Container (Default) -->
+      <div id="checklistViewContainer">
         <div id="pastDayNotice" class="past-notice" style="display:none;">
           <span id="pastNoticeText">Viewing previous day</span>
           <button class="jump-today-btn" id="jumpToTodayBtn">Back to Today</button>
@@ -1407,7 +1369,23 @@
         </div>
       </div>
 
-      <!-- Add Habit & Edit Habits Controls (bottom of card) -->
+      <!-- VIEW B: Weekly Habit Tracker Matrix Container -->
+      <div id="trackerViewContainer" style="display:none;">
+        <div class="tracker-matrix-card">
+          <div class="tracker-stats-strip">
+            <div class="tracker-stat-item">Week Progress: <strong id="matrixWeekProgress">0%</strong></div>
+            <div class="tracker-stat-item">Done: <strong id="matrixDoneCount">0/0</strong></div>
+            <div class="tracker-stat-item">Overall Streak: <strong id="matrixStreakCount">0 days 🔥</strong></div>
+          </div>
+          <div class="tracker-table-wrap" id="trackerTableWrap">
+            <table class="tracker-table" id="trackerMatrixTable">
+              <!-- Rendered by JS -->
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Habit & Edit Habits Controls -->
       <form class="add-habit-form" id="addHabitForm" autocomplete="off">
         <input type="text" class="add-habit-input" id="newHabitInput"
           placeholder="Add a new habit…" maxlength="60" aria-label="New habit name">
@@ -1429,6 +1407,31 @@
           <span id="editHabitsBtnText">Edit</span>
         </button>
       </form>
+
+      <!-- Week Navigation Bar & 7-Day Date Strip (bottom of card) -->
+      <div class="period-nav-row">
+        <button class="nav-btn" id="prevWeekBtn" aria-label="Previous week" title="Previous week">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="period-nav-center">
+          <span class="period-label" id="weekRangeLabel">Loading week…</span>
+          <button class="jump-today-btn" id="todayWeekBtn" style="display:none;" title="Jump back to current week">This
+            Week</button>
+        </div>
+        <button class="nav-btn" id="nextWeekBtn" aria-label="Next week" title="Next week">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="week-strip" id="weekStrip">
+        <!-- Generated via JS -->
+      </div>
     </section>
 
     <!-- TO-DO LIST SECTION -->
@@ -1744,7 +1747,7 @@
     let habits = [];
     let weekOffset = 0; // 0 = current week, -1 = previous week, etc.
     let selectedDateKey = ''; // YYYY-MM-DD
-    let activeView = 'tracker'; // 'tracker' | 'checklist'
+    let activeView = 'checklist'; // 'checklist' | 'tracker'
     let lastDeletedHabit = null;
     let lastDeletedTodo = null;
     let lastDeletedKind = null;
@@ -2818,8 +2821,8 @@
       loadState();
       renderMonthly();
 
-      // Render habit tracker section
-      setActiveView('tracker');
+      // Render habit tracker section (Daily Check-in first by default)
+      setActiveView('checklist');
       renderAllHabitViews();
 
       // Render to-do list section
