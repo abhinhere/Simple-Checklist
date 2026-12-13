@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Made — Checklist & Weekly Tracker</title>
+  <title>Made — Habit Tracker &amp; Monthly Checklist</title>
   <meta name="theme-color" content="#e8a256">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -22,7 +22,9 @@
       --sub: #8c8d96;
       --accent: #e8a256;
       --accent2: #6fa8dc;
+      --accent3: #63a375;
       --accent2-border: rgba(111, 168, 220, 0.24);
+      --accent3-border: rgba(99, 163, 117, 0.25);
       --accent-border: rgba(232, 162, 86, 0.22);
       --done: #4d7358;
       --done-light: #63a375;
@@ -88,6 +90,12 @@
       box-shadow: 0 10px 32px -6px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(111, 168, 220, 0.08);
     }
 
+    .section-todo {
+      background: linear-gradient(180deg, rgba(16, 26, 21, 0.82) 0%, rgba(13, 18, 16, 0.94) 100%);
+      border: 1px solid var(--accent3-border);
+      box-shadow: 0 10px 32px -6px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(99, 163, 117, 0.07);
+    }
+
     .section-monthly {
       background: linear-gradient(180deg, rgba(22, 21, 24, 0.65) 0%, rgba(16, 16, 19, 0.85) 100%);
       border: 1px solid var(--accent-border);
@@ -124,6 +132,12 @@
       background: rgba(111, 168, 220, 0.12);
       color: var(--accent2);
       border: 1px solid rgba(111, 168, 220, 0.28);
+    }
+
+    .badge-todo {
+      background: rgba(99, 163, 117, 0.13);
+      color: var(--accent3);
+      border: 1px solid rgba(99, 163, 117, 0.3);
     }
 
     .badge-monthly {
@@ -423,6 +437,10 @@
       background: linear-gradient(90deg, #4ea8de, #6fa8dc);
     }
 
+    .fill-todo {
+      background: linear-gradient(90deg, #4d7358, #63a375);
+    }
+
     .fill-monthly {
       background: linear-gradient(90deg, #d9822b, #e8a256);
     }
@@ -455,6 +473,40 @@
     .section-daily .week {
       border-color: rgba(111, 168, 220, 0.16);
       background: rgba(14, 18, 26, 0.9);
+    }
+
+    .section-todo .week {
+      border-color: rgba(99, 163, 117, 0.18);
+      background: rgba(13, 19, 16, 0.9);
+    }
+
+    .section-todo li {
+      border-top-color: rgba(99, 163, 117, 0.12);
+    }
+
+    .section-todo .add-habit-input {
+      border-color: rgba(99, 163, 117, 0.25);
+    }
+
+    .section-todo .add-habit-input:focus {
+      border-color: var(--accent3);
+      box-shadow: 0 0 0 3px rgba(99, 163, 117, 0.14);
+    }
+
+    .section-todo .add-habit-btn {
+      background: rgba(99, 163, 117, 0.16);
+      color: var(--accent3);
+      border-color: rgba(99, 163, 117, 0.36);
+    }
+
+    .section-todo .add-habit-btn:hover {
+      background: rgba(99, 163, 117, 0.26);
+      border-color: var(--accent3);
+    }
+
+    input:checked+.box.box-todo {
+      background: var(--accent3);
+      border-color: var(--accent3);
     }
 
     .week-header {
@@ -577,6 +629,362 @@
     }
 
     /* Weekly Habit Tracker Matrix View */
+    .add-habit-form {
+      display: flex;
+      gap: 6px;
+      margin-top: 16px;
+      margin-bottom: 0;
+      align-items: stretch;
+    }
+
+    .add-habit-input {
+      flex: 1;
+      min-width: 0;
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid rgba(111, 168, 220, 0.24);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+    .add-habit-input::placeholder {
+      color: #6c6e79;
+    }
+
+    .add-habit-input:focus {
+      border-color: var(--accent2);
+      box-shadow: 0 0 0 3px rgba(111, 168, 220, 0.12);
+    }
+
+    .add-habit-btn,
+    .edit-habits-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .15s ease;
+      flex-shrink: 0;
+    }
+
+    .add-habit-btn {
+      background: rgba(111, 168, 220, 0.16);
+      color: var(--accent2);
+      border: 1px solid rgba(111, 168, 220, 0.35);
+    }
+
+    .add-habit-btn:hover {
+      background: rgba(111, 168, 220, 0.26);
+      border-color: var(--accent2);
+    }
+
+    .edit-habits-btn {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--sub);
+      border: 1px solid var(--line);
+    }
+
+    .edit-habits-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .edit-habits-btn.active {
+      background: rgba(232, 162, 86, 0.18);
+      color: var(--accent);
+      border-color: rgba(232, 162, 86, 0.45);
+    }
+
+    .add-habit-btn:active,
+    .edit-habits-btn:active {
+      transform: scale(0.97);
+    }
+
+    .add-habit-btn svg,
+    .edit-habits-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .edit-mode-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      background: rgba(232, 162, 86, 0.09);
+      border: 1px solid rgba(232, 162, 86, 0.25);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .habit-edit-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border: 1px solid rgba(111, 168, 220, 0.16);
+      border-radius: var(--radius-md);
+      background: rgba(14, 18, 26, 0.9);
+      overflow: hidden;
+    }
+
+    .habit-edit-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid rgba(111, 168, 220, 0.12);
+      transition: background .15s ease;
+    }
+
+    .habit-edit-item:first-child {
+      border-top: none;
+    }
+
+    .habit-edit-item:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .habit-edit-name {
+      flex: 1;
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .habit-item-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    .habit-item-row label {
+      flex: 1;
+      min-width: 0;
+      padding-left: 6px;
+    }
+
+    .habit-drag-handle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sub);
+      opacity: 0.5;
+      cursor: grab;
+      flex-shrink: 0;
+      padding: 4px 2px;
+      touch-action: none;
+      transition: opacity .15s ease, color .15s ease;
+    }
+
+    .habit-drag-handle:hover {
+      opacity: 1;
+      color: var(--accent2);
+    }
+
+    .habit-drag-handle:active {
+      cursor: grabbing;
+    }
+
+    .habit-drag-handle svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .is-dragging {
+      opacity: 0.45;
+    }
+
+    .drag-over-above {
+      box-shadow: inset 0 2px 0 0 var(--accent2);
+    }
+
+    .drag-over-below {
+      box-shadow: inset 0 -2px 0 0 var(--accent2);
+    }
+
+    .tracker-table tr.drag-over-above td {
+      border-top: 2px solid var(--accent2);
+    }
+
+    .tracker-table tr.drag-over-below td {
+      border-bottom: 2px solid var(--accent2);
+    }
+
+    .habit-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .habit-action-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      opacity: 0.65;
+      transition: all .15s ease;
+    }
+
+    .habit-action-btn:disabled {
+      opacity: 0.2;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .habit-action-btn:hover,
+    .habit-action-btn:focus-visible {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .habit-action-btn.delete:hover,
+    .habit-action-btn.delete:focus-visible {
+      color: #f87171;
+      background: rgba(248, 113, 113, 0.12);
+      border-color: rgba(248, 113, 113, 0.3);
+    }
+
+    .habit-action-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .habit-rename-input {
+      width: 100%;
+      min-width: 80px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--accent2);
+      border-radius: 6px;
+      padding: 4px 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .habit-name-text {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      width: 100%;
+    }
+
+    .habit-streak-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--sub);
+      white-space: nowrap;
+    }
+
+    .habit-streak-pill.active {
+      background: rgba(232, 162, 86, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(232, 162, 86, 0.25);
+    }
+
+    .tracker-col-selected {
+      background: rgba(111, 168, 220, 0.06);
+    }
+
+    .empty-habits {
+      text-align: center;
+      padding: 28px 16px;
+      border: 1px dashed rgba(111, 168, 220, 0.24);
+      border-radius: var(--radius-md);
+      color: var(--sub);
+      font-size: 13.5px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .empty-habits strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(20px);
+      background: #1b1e28;
+      border: 1px solid rgba(111, 168, 220, 0.35);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-undo-btn {
+      background: rgba(111, 168, 220, 0.18);
+      color: var(--accent2);
+      border: 1px solid rgba(111, 168, 220, 0.35);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast-undo-btn:hover {
+      background: rgba(111, 168, 220, 0.3);
+    }
+
     .tracker-matrix-card {
       background: rgba(13, 17, 24, 0.85);
       border: 1px solid rgba(111, 168, 220, 0.18);
@@ -610,22 +1018,35 @@
     }
 
     .tracker-table-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      margin: 0 -4px;
-      padding: 0 4px;
+      overflow: hidden;
     }
 
     .tracker-table {
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      min-width: 440px;
+      table-layout: fixed;
+    }
+
+    .tracker-table col.col-habit {
+      width: auto;
+    }
+
+    .tracker-table col.col-day {
+      width: 34px;
+    }
+
+    .tracker-table col.col-streak {
+      width: 54px;
+    }
+
+    .tracker-table col.col-week {
+      width: 40px;
     }
 
     .tracker-table th,
     .tracker-table td {
-      padding: 9px 6px;
+      padding: 9px 2px;
       text-align: center;
       border-bottom: 1px solid rgba(111, 168, 220, 0.1);
     }
@@ -633,24 +1054,83 @@
     .tracker-table th:first-child,
     .tracker-table td:first-child {
       text-align: left;
-      padding-left: 10px;
+      padding-left: 6px;
+      padding-right: 4px;
       font-weight: 600;
       font-size: 13px;
       color: var(--text);
-      position: sticky;
-      left: 0;
-      background: rgba(14, 18, 25, 0.95);
-      z-index: 2;
-      min-width: 130px;
+      overflow: hidden;
     }
 
     .tracker-table th:last-child,
     .tracker-table td:last-child {
-      padding-right: 10px;
+      padding-right: 6px;
       font-size: 11.5px;
       font-weight: 600;
       color: var(--sub);
-      min-width: 50px;
+    }
+
+    @media (max-width: 520px) {
+      .section-card {
+        padding: 16px 12px;
+      }
+
+      .tracker-matrix-card {
+        padding: 12px 8px;
+      }
+
+      .tracker-table col.col-day {
+        width: 24px;
+      }
+
+      .tracker-table col.col-streak {
+        width: 40px;
+      }
+
+      .tracker-table col.col-week {
+        width: 32px;
+      }
+
+      .tracker-table th,
+      .tracker-table td {
+        padding: 8px 1px;
+      }
+
+      .tracker-table th:first-child,
+      .tracker-table td:first-child {
+        font-size: 12px;
+        padding-left: 4px;
+      }
+
+      .tracker-cell-btn {
+        width: 21px;
+        height: 21px;
+        border-radius: 5px;
+      }
+
+      .tracker-cell-btn svg {
+        width: 11px;
+        height: 11px;
+      }
+
+      .tracker-th-day {
+        font-size: 9px;
+      }
+
+      .tracker-th-num {
+        font-size: 11px;
+      }
+
+      .habit-streak-pill {
+        font-size: 10px;
+        padding: 1px 4px;
+      }
+
+      .add-habit-btn,
+      .edit-habits-btn {
+        padding: 0 9px;
+        font-size: 12px;
+      }
     }
 
     .tracker-th-day {
@@ -690,7 +1170,7 @@
       color: transparent;
     }
 
-    .tracker-cell-btn:hover {
+    .tracker-cell-btn:hover:not(:disabled) {
       border-color: var(--accent2);
       background: rgba(111, 168, 220, 0.1);
     }
@@ -699,6 +1179,22 @@
       background: var(--accent2);
       border-color: var(--accent2);
       color: #0b0b0d;
+    }
+
+    .tracker-cell-btn.locked,
+    .tracker-cell-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.42;
+    }
+
+    .tracker-cell-btn.checked.locked,
+    .tracker-cell-btn.checked:disabled {
+      opacity: 0.68;
+    }
+
+    .habit-item-row label.is-readonly {
+      cursor: not-allowed;
+      opacity: 0.72;
     }
 
     .tracker-cell-btn svg {
@@ -798,20 +1294,20 @@
   <div class="app-container">
     <header>
       <span class="eyebrow">Hi Abhin,</span>
-      <h1>Checklist</h1>
+      <h1>Habit &amp; Goal Tracker</h1>
     </header>
 
-    <!-- DAILY & WEEKLY GOALS SECTION -->
+    <!-- HABIT TRACKER SECTION -->
     <section class="section-card section-daily" aria-labelledby="dailyHeading">
       <div class="section-header">
         <div class="section-tag-row">
           <span class="badge badge-daily">
             <span class="badge-dot"></span>
-            Weekly &amp; Daily Tracker
+            Habit Tracker
           </span>
           <span class="section-date" id="dailyDateLabel">Loading…</span>
         </div>
-        <h2 id="dailyHeading" class="section-title">Weekly Goals</h2>
+        <h2 id="dailyHeading" class="section-title">Daily Habits</h2>
       </div>
 
       <!-- Week Navigation Bar -->
@@ -840,18 +1336,10 @@
         <!-- Generated via JS -->
       </div>
 
-      <!-- View Switcher (Daily Checklist vs Weekly Tracker Grid) -->
+      <!-- View Switcher (Habit Tracker Grid vs Daily Check-in) -->
       <div class="view-control-row">
         <div class="view-switcher" role="tablist">
-          <button class="view-btn active" id="tabChecklistView" role="tab" aria-selected="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-              stroke-linejoin="round">
-              <polyline points="9 11 12 14 22 4"></polyline>
-              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-            </svg>
-            <span>Daily Checklist</span>
-          </button>
-          <button class="view-btn" id="tabTrackerView" role="tab" aria-selected="false">
+          <button class="view-btn active" id="tabTrackerView" role="tab" aria-selected="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
               stroke-linejoin="round">
               <rect x="3" y="3" width="7" height="7"></rect>
@@ -859,7 +1347,15 @@
               <rect x="14" y="14" width="7" height="7"></rect>
               <rect x="3" y="14" width="7" height="7"></rect>
             </svg>
-            <span>Weekly Tracker</span>
+            <span>Habit Tracker</span>
+          </button>
+          <button class="view-btn" id="tabChecklistView" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>Daily Check-in</span>
           </button>
         </div>
         <div class="tracker-stat-item" id="quickStreakBadge">
@@ -867,8 +1363,24 @@
         </div>
       </div>
 
-      <!-- VIEW A: Daily Checklist Container -->
-      <div id="checklistViewContainer">
+      <!-- VIEW A: Weekly Habit Tracker Matrix Container (Default) -->
+      <div id="trackerViewContainer">
+        <div class="tracker-matrix-card">
+          <div class="tracker-stats-strip">
+            <div class="tracker-stat-item">Week Progress: <strong id="matrixWeekProgress">0%</strong></div>
+            <div class="tracker-stat-item">Done: <strong id="matrixDoneCount">0/0</strong></div>
+            <div class="tracker-stat-item">Overall Streak: <strong id="matrixStreakCount">0 days 🔥</strong></div>
+          </div>
+          <div class="tracker-table-wrap" id="trackerTableWrap">
+            <table class="tracker-table" id="trackerMatrixTable">
+              <!-- Rendered by JS -->
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW B: Daily Check-in Container -->
+      <div id="checklistViewContainer" style="display:none;">
         <div id="pastDayNotice" class="past-notice" style="display:none;">
           <span id="pastNoticeText">Viewing previous day</span>
           <button class="jump-today-btn" id="jumpToTodayBtn">Back to Today</button>
@@ -881,35 +1393,88 @@
           <div class="progress-label" id="dailyProgressLabel">Loading…</div>
         </div>
 
-        <div id="dailyContent" class="loading">Loading your progress…</div>
+        <div id="dailyContent" class="loading">Loading your habits…</div>
 
         <div class="section-actions">
-          <button class="reset" id="dailyResetBtn" title="Reset goals for the selected day">
+          <button class="reset" id="dailyResetBtn" title="Reset habits for the selected day">
             <svg class="reset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
               <path d="M3 3v5h5" />
             </svg>
-            <span id="resetDayBtnText">Reset this day</span>
+            <span id="resetDayBtnText">Reset today</span>
           </button>
         </div>
       </div>
 
-      <!-- VIEW B: Weekly Habit Tracker Matrix Container -->
-      <div id="trackerViewContainer" style="display:none;">
-        <div class="tracker-matrix-card">
-          <div class="tracker-stats-strip">
-            <div class="tracker-stat-item">Week Progress: <strong id="matrixWeekProgress">0%</strong></div>
-            <div class="tracker-stat-item">Done: <strong id="matrixDoneCount">0/28</strong></div>
-            <div class="tracker-stat-item">Current Streak: <strong id="matrixStreakCount">0 days 🔥</strong></div>
-          </div>
-          <div class="tracker-table-wrap">
-            <table class="tracker-table" id="trackerMatrixTable">
-              <!-- Rendered by JS -->
-            </table>
-          </div>
+      <!-- Add Habit & Edit Habits Controls (bottom of card) -->
+      <form class="add-habit-form" id="addHabitForm" autocomplete="off">
+        <input type="text" class="add-habit-input" id="newHabitInput"
+          placeholder="Add a new habit…" maxlength="60" aria-label="New habit name">
+        <button type="submit" class="add-habit-btn" id="addHabitBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Add Habit</span>
+        </button>
+        <button type="button" class="edit-habits-btn" id="editHabitsBtn" aria-pressed="false"
+          title="Edit or rearrange habits">
+          <svg id="editHabitsIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span id="editHabitsBtnText">Edit</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- TO-DO LIST SECTION -->
+    <section class="section-card section-todo" aria-labelledby="todoHeading">
+      <div class="section-header">
+        <div class="section-tag-row">
+          <span class="badge badge-todo">
+            <span class="badge-dot"></span>
+            To-Do List
+          </span>
+          <span class="section-date" id="todoCountLabel">0 tasks</span>
         </div>
+        <h2 id="todoHeading" class="section-title">Tasks</h2>
       </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar">
+          <div class="progress-fill fill-todo" id="todoProgressFill"></div>
+        </div>
+        <div class="progress-label" id="todoProgressLabel">0 of 0 tasks done · 0%</div>
+      </div>
+
+      <div id="todoContent" class="loading">Loading tasks…</div>
+
+      <!-- Add Task & Edit Tasks Controls (bottom of card) -->
+      <form class="add-habit-form" id="addTodoForm" autocomplete="off">
+        <input type="text" class="add-habit-input" id="newTodoInput"
+          placeholder="Add a new task…" maxlength="80" aria-label="New task name">
+        <button type="submit" class="add-habit-btn" id="addTodoBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Add Task</span>
+        </button>
+        <button type="button" class="edit-habits-btn" id="editTodosBtn" aria-pressed="false"
+          title="Edit or remove tasks">
+          <svg id="editTodosIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span id="editTodosBtnText">Edit</span>
+        </button>
+      </form>
     </section>
 
     <!-- VISUAL SEPARATOR -->
@@ -973,6 +1538,12 @@
         </button>
       </div>
     </section>
+  </div>
+
+  <!-- Undo Toast for Deleted Habits -->
+  <div class="toast" id="habitToast" role="status" aria-live="polite">
+    <span id="habitToastText">Habit removed</span>
+    <button type="button" class="toast-undo-btn" id="habitUndoBtn">Undo</button>
   </div>
 
   <script>
@@ -1160,13 +1731,357 @@
     });
 
 
-    // ==================== WEEKLY & DAILY TRACKER LOGIC ====================
-    const DAILY_TASKS = ["Gym", "College", "Skill", "Placement Prep"];
+    // ==================== HABIT TRACKER DATA & LOGIC ====================
+    const HABITS_STORAGE_KEY = 'made-habits-list';
+    const DEFAULT_HABITS = [
+      { id: 'd0', name: 'Gym' },
+      { id: 'd1', name: 'College' },
+      { id: 'd2', name: 'Skill' },
+      { id: 'd3', name: 'Placement Prep' }
+    ];
     const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
+    let habits = [];
     let weekOffset = 0; // 0 = current week, -1 = previous week, etc.
     let selectedDateKey = ''; // YYYY-MM-DD
-    let activeView = 'checklist'; // 'checklist' | 'tracker'
+    let activeView = 'tracker'; // 'tracker' | 'checklist'
+    let lastDeletedHabit = null;
+    let lastDeletedTodo = null;
+    let lastDeletedKind = null;
+    let toastTimer = null;
+    let draggedHabitIndex = null;
+    let isEditMode = false;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function loadHabits() {
+      try {
+        const raw = localStorage.getItem(HABITS_STORAGE_KEY);
+        if (raw !== null) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            habits = parsed.filter(h => h && typeof h.id === 'string' && typeof h.name === 'string' && h.name.trim());
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('Failed loading habits', e);
+      }
+      // First run: seed with default habits (IDs d0..d3 preserve any existing daily history)
+      habits = DEFAULT_HABITS.map(h => ({ ...h }));
+      saveHabits();
+    }
+
+    function saveHabits() {
+      try {
+        localStorage.setItem(HABITS_STORAGE_KEY, JSON.stringify(habits));
+      } catch (e) {
+        console.error('Failed saving habits', e);
+      }
+    }
+
+    function createHabitId() {
+      return `h_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function addHabit(name) {
+      const trimmed = name.trim();
+      if (!trimmed) return false;
+      habits.push({ id: createHabitId(), name: trimmed });
+      saveHabits();
+      renderAllHabitViews();
+      return true;
+    }
+
+    function renameHabit(habitId, newName) {
+      if (!isEditMode) return false;
+      const trimmed = newName.trim();
+      if (!trimmed) return false;
+      const target = habits.find(h => h.id === habitId);
+      if (target && target.name !== trimmed) {
+        target.name = trimmed;
+        saveHabits();
+        renderAllHabitViews();
+        return true;
+      }
+      return false;
+    }
+
+    function syncEditModeButton(btnId, textId, iconId, enabled) {
+      const btn = document.getElementById(btnId);
+      const btnText = document.getElementById(textId);
+      const icon = document.getElementById(iconId);
+      btn.classList.toggle('active', enabled);
+      btn.setAttribute('aria-pressed', String(enabled));
+      btnText.textContent = enabled ? 'Done' : 'Edit';
+      icon.innerHTML = enabled
+        ? '<polyline points="20 6 9 17 4 12"></polyline>'
+        : '<path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>';
+    }
+
+    function deleteHabit(habitId) {
+      if (!isEditMode) return false;
+      const idx = habits.findIndex(h => h.id === habitId);
+      if (idx === -1) return false;
+      const [removed] = habits.splice(idx, 1);
+      saveHabits();
+      lastDeletedHabit = { habit: removed, index: idx };
+      lastDeletedKind = 'habit';
+      showUndoToast(`Removed "${removed.name}"`);
+      renderAllHabitViews();
+      return true;
+    }
+
+    function moveHabit(fromIndex, toIndex) {
+      if (!isEditMode) return false;
+      if (
+        fromIndex === toIndex ||
+        fromIndex < 0 ||
+        toIndex < 0 ||
+        fromIndex >= habits.length ||
+        toIndex >= habits.length
+      ) {
+        return false;
+      }
+      const [moved] = habits.splice(fromIndex, 1);
+      habits.splice(toIndex, 0, moved);
+      saveHabits();
+      renderAllHabitViews();
+      return true;
+    }
+
+    function setEditMode(enabled) {
+      isEditMode = !!enabled;
+      syncEditModeButton('editHabitsBtn', 'editHabitsBtnText', 'editHabitsIcon', isEditMode);
+      renderAllHabitViews();
+    }
+
+    function moveHabitById(habitId, delta) {
+      const idx = habits.findIndex(h => h.id === habitId);
+      if (idx === -1) return false;
+      return moveHabit(idx, idx + delta);
+    }
+
+    function getDragHandleIconHtml() {
+      return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <circle cx="9" cy="6" r="1.7"></circle><circle cx="15" cy="6" r="1.7"></circle>
+        <circle cx="9" cy="12" r="1.7"></circle><circle cx="15" cy="12" r="1.7"></circle>
+        <circle cx="9" cy="18" r="1.7"></circle><circle cx="15" cy="18" r="1.7"></circle>
+      </svg>`;
+    }
+
+    function getReorderActionButtonsHtml(safeName, habitId, index, total) {
+      const safeId = escapeHtml(habitId);
+      const isFirst = index === 0;
+      const isLast = index === total - 1;
+      return `
+        <button type="button" class="habit-action-btn move-up" data-habit-id="${safeId}" ${isFirst ? 'disabled' : ''} title="Move ${safeName} up" aria-label="Move ${safeName} up">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="habit-action-btn move-down" data-habit-id="${safeId}" ${isLast ? 'disabled' : ''} title="Move ${safeName} down" aria-label="Move ${safeName} down">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      `;
+    }
+
+    function getEditActionButtonsHtml(safeName, habitId, index, total) {
+      const safeId = escapeHtml(habitId);
+      return `
+        <div class="habit-actions">
+          ${getReorderActionButtonsHtml(safeName, habitId, index, total)}
+          <button type="button" class="habit-action-btn edit" data-habit-id="${safeId}" title="Rename ${safeName}" aria-label="Rename ${safeName}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+          </button>
+          <button type="button" class="habit-action-btn delete" data-habit-id="${safeId}" title="Delete ${safeName}" aria-label="Delete ${safeName}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+            </svg>
+          </button>
+        </div>
+      `;
+    }
+
+    function bindListEditEvents(containerEl, rowSelector, nameSelector, handlers) {
+      containerEl.querySelectorAll('.habit-action-btn.move-up').forEach(btn => {
+        btn.addEventListener('click', () => handlers.onMoveById(btn.dataset.habitId, -1));
+      });
+      containerEl.querySelectorAll('.habit-action-btn.move-down').forEach(btn => {
+        btn.addEventListener('click', () => handlers.onMoveById(btn.dataset.habitId, 1));
+      });
+      containerEl.querySelectorAll('.habit-action-btn.edit').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const row = btn.closest(rowSelector);
+          const nameEl = row.querySelector(nameSelector);
+          handlers.onRenameStart(btn.dataset.habitId, nameEl);
+        });
+      });
+      containerEl.querySelectorAll('.habit-action-btn.delete').forEach(btn => {
+        btn.addEventListener('click', () => handlers.onDelete(btn.dataset.habitId));
+      });
+      attachListDragEvents(containerEl, rowSelector, handlers.onMove);
+    }
+
+    function bindHabitEditListEvents(containerEl, rowSelector, nameSelector) {
+      bindListEditEvents(containerEl, rowSelector, nameSelector, {
+        onMoveById: moveHabitById,
+        onRenameStart: (id, nameEl) => {
+          const habit = habits.find(h => h.id === id);
+          if (habit) startInlineRename(nameEl, habit);
+        },
+        onDelete: deleteHabit,
+        onMove: moveHabit
+      });
+    }
+
+    function renderEditModeBannerHtml(doneBtnId = 'inlineDoneEditBtn') {
+      return `
+        <div class="edit-mode-banner">
+          <span>Edit Mode: drag or use arrows to reorder, rename, or remove</span>
+          <button type="button" class="jump-today-btn" id="${escapeHtml(doneBtnId)}">Done</button>
+        </div>
+      `;
+    }
+
+    function attachListDragEvents(containerEl, rowSelector, onMove) {
+      const rows = containerEl.querySelectorAll(rowSelector);
+      let draggedIdx = null;
+      const clearDropMarkers = () => {
+        rows.forEach(r => r.classList.remove('drag-over-above', 'drag-over-below'));
+      };
+
+      rows.forEach((row) => {
+        row.setAttribute('draggable', 'true');
+
+        row.addEventListener('dragstart', (e) => {
+          if (e.target && e.target.closest && e.target.closest('input, button')) {
+            e.preventDefault();
+            return;
+          }
+          draggedIdx = Number(row.dataset.index);
+          row.classList.add('is-dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', String(draggedIdx));
+          }
+        });
+
+        row.addEventListener('dragover', (e) => {
+          if (draggedIdx === null) return;
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+          const targetIndex = Number(row.dataset.index);
+          if (targetIndex === draggedIdx) {
+            clearDropMarkers();
+            return;
+          }
+          const rect = row.getBoundingClientRect();
+          const isAbove = (e.clientY - rect.top) < rect.height / 2;
+          clearDropMarkers();
+          row.classList.add(isAbove ? 'drag-over-above' : 'drag-over-below');
+        });
+
+        row.addEventListener('dragleave', () => {
+          row.classList.remove('drag-over-above', 'drag-over-below');
+        });
+
+        row.addEventListener('drop', (e) => {
+          e.preventDefault();
+          if (draggedIdx === null) return;
+          const targetIndex = Number(row.dataset.index);
+          const rect = row.getBoundingClientRect();
+          const isAbove = (e.clientY - rect.top) < rect.height / 2;
+          clearDropMarkers();
+
+          let destIndex = isAbove ? targetIndex : targetIndex + 1;
+          if (draggedIdx < destIndex) destIndex--;
+          const from = draggedIdx;
+          draggedIdx = null;
+          onMove(from, destIndex);
+        });
+
+        row.addEventListener('dragend', () => {
+          draggedIdx = null;
+          row.classList.remove('is-dragging');
+          clearDropMarkers();
+        });
+      });
+    }
+
+    function restoreDeletedHabit() {
+      if (!lastDeletedHabit) return;
+      const { habit, index } = lastDeletedHabit;
+      const insertAt = Math.min(Math.max(0, index), habits.length);
+      habits.splice(insertAt, 0, habit);
+      saveHabits();
+      lastDeletedHabit = null;
+      lastDeletedKind = null;
+      hideUndoToast();
+      renderAllHabitViews();
+    }
+
+    function restoreDeletedTodo() {
+      if (!lastDeletedTodo) return;
+      const { todo, index } = lastDeletedTodo;
+      const insertAt = Math.min(Math.max(0, index), todos.length);
+      todos.splice(insertAt, 0, todo);
+      saveTodos();
+      lastDeletedTodo = null;
+      lastDeletedKind = null;
+      hideUndoToast();
+      renderTodoList();
+    }
+
+    function restoreLastDeleted() {
+      if (lastDeletedKind === 'todo' && lastDeletedTodo) {
+        restoreDeletedTodo();
+      } else {
+        restoreDeletedHabit();
+      }
+    }
+
+    function showUndoToast(message) {
+      const toast = document.getElementById('habitToast');
+      document.getElementById('habitToastText').textContent = message;
+      toast.classList.add('visible');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        hideUndoToast();
+        lastDeletedHabit = null;
+      }, 5000);
+    }
+
+    function hideUndoToast() {
+      const toast = document.getElementById('habitToast');
+      toast.classList.remove('visible');
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+        toastTimer = null;
+      }
+    }
+
+    function renderAllHabitViews() {
+      renderWeekStrip();
+      renderChecklistView();
+      renderTrackerMatrix();
+      updateStreakDisplay();
+    }
 
     function formatDateKey(d) {
       const y = d.getFullYear();
@@ -1177,6 +2092,19 @@
 
     function getTodayKey() {
       return formatDateKey(new Date());
+    }
+
+    function isEditableDate(dateKey) {
+      return dateKey === getTodayKey();
+    }
+
+    function toggleHabitForDate(dateKey, habitId, forcedValue) {
+      if (!isEditableDate(dateKey)) return false;
+      const stateObj = loadDailyStateForDate(dateKey);
+      stateObj[habitId] = forcedValue !== undefined ? !!forcedValue : !stateObj[habitId];
+      saveDailyStateForDate(dateKey, stateObj);
+      renderAllHabitViews();
+      return true;
     }
 
     function parseDateKey(key) {
@@ -1225,33 +2153,52 @@
 
     function getDayDoneCount(dateKey) {
       const st = loadDailyStateForDate(dateKey);
-      return DAILY_TASKS.filter((_, i) => st[`d${i}`]).length;
+      return habits.filter(h => !!st[h.id]).length;
     }
 
-    // Calculate streak counting backwards from today
-    function calculateStreak() {
+    function calculateHabitStreak(habitId) {
       const today = new Date();
       let streak = 0;
-      let checkDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const checkDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
 
-      // Check today first
-      const todayKey = formatDateKey(checkDate);
-      const todayDone = getDayDoneCount(todayKey);
+      if (loadDailyStateForDate(formatDateKey(checkDate))[habitId]) {
+        streak++;
+      }
+
+      while (true) {
+        checkDate.setDate(checkDate.getDate() - 1);
+        const st = loadDailyStateForDate(formatDateKey(checkDate));
+        if (st[habitId]) {
+          streak++;
+        } else {
+          break;
+        }
+        if (streak > 3650) break;
+      }
+      return streak;
+    }
+
+    // Calculate overall streak counting backwards from today
+    function calculateStreak() {
+      if (habits.length === 0) return 0;
+      const today = new Date();
+      let streak = 0;
+      const checkDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+      const todayDone = getDayDoneCount(formatDateKey(checkDate));
       if (todayDone > 0) {
         streak++;
       }
 
-      // Check previous consecutive days
       while (true) {
         checkDate.setDate(checkDate.getDate() - 1);
-        const key = formatDateKey(checkDate);
-        const done = getDayDoneCount(key);
+        const done = getDayDoneCount(formatDateKey(checkDate));
         if (done > 0) {
           streak++;
         } else {
           break;
         }
-        if (streak > 365) break; // safety
+        if (streak > 3650) break;
       }
       return streak;
     }
@@ -1260,7 +2207,54 @@
       const streak = calculateStreak();
       const text = streak > 0 ? `${streak} day${streak > 1 ? 's' : ''} streak 🔥` : 'Start your streak today!';
       document.getElementById('quickStreakText').textContent = text;
-      document.getElementById('matrixStreakCount').textContent = `${streak} day${streak > 1 ? 's' : ''} 🔥`;
+      document.getElementById('matrixStreakCount').textContent = `${streak} day${streak !== 1 ? 's' : ''} 🔥`;
+    }
+
+    function startInlineTextRename(containerEl, currentValue, label, isAllowed, onSave, onCancel) {
+      if (!isAllowed()) return;
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'habit-rename-input';
+      input.value = currentValue;
+      input.maxLength = 80;
+      input.setAttribute('aria-label', `Rename ${label}`);
+
+      let finished = false;
+      const commit = (shouldSave) => {
+        if (finished) return;
+        finished = true;
+        if (shouldSave && input.value.trim() && input.value.trim() !== currentValue) {
+          onSave(input.value);
+        } else {
+          onCancel();
+        }
+      };
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          commit(true);
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          commit(false);
+        }
+      });
+      input.addEventListener('blur', () => commit(true));
+
+      containerEl.replaceWith(input);
+      input.focus();
+      input.select();
+    }
+
+    function startInlineRename(containerEl, habit) {
+      startInlineTextRename(
+        containerEl,
+        habit.name,
+        habit.name,
+        () => isEditMode,
+        (val) => renameHabit(habit.id, val),
+        () => renderAllHabitViews()
+      );
     }
 
     function renderWeekStrip() {
@@ -1279,6 +2273,8 @@
       const todayWeekBtn = document.getElementById('todayWeekBtn');
       todayWeekBtn.style.display = weekOffset !== 0 ? 'inline-block' : 'none';
 
+      const totalHabits = habits.length;
+
       weekDates.forEach((d, idx) => {
         const key = formatDateKey(d);
         const doneCount = getDayDoneCount(key);
@@ -1291,7 +2287,7 @@
         btn.setAttribute('aria-label', `${DAY_NAMES[idx]} ${d.getDate()}`);
 
         let badgeClass = 'day-badge-empty';
-        if (doneCount === DAILY_TASKS.length) {
+        if (totalHabits > 0 && doneCount === totalHabits) {
           badgeClass = 'day-badge-full';
         } else if (doneCount > 0) {
           badgeClass = 'day-badge-partial';
@@ -1300,14 +2296,12 @@
         btn.innerHTML = `
       <span class="day-name">${DAY_NAMES[idx]}</span>
       <span class="day-num">${d.getDate()}</span>
-      <span class="day-badge ${badgeClass}">${doneCount}/${DAILY_TASKS.length}</span>
+      <span class="day-badge ${badgeClass}">${doneCount}/${totalHabits}</span>
     `;
 
         btn.addEventListener('click', () => {
           selectedDateKey = key;
-          renderWeekStrip();
-          renderChecklistView();
-          renderTrackerMatrix();
+          renderAllHabitViews();
         });
 
         strip.appendChild(btn);
@@ -1327,67 +2321,87 @@
       const dateFormatted = selectedDate.toLocaleString('default', { weekday: 'long', month: 'long', day: 'numeric' });
       document.getElementById('dailyDateLabel').textContent = isToday ? `Today · ${dateFormatted}` : dateFormatted;
 
-      // Past day banner
+      // Past / future day banner (read-only)
       const pastNotice = document.getElementById('pastDayNotice');
       const pastNoticeText = document.getElementById('pastNoticeText');
+      const resetBtn = document.getElementById('dailyResetBtn');
       if (!isToday) {
         pastNotice.style.display = 'flex';
         pastNoticeText.innerHTML = `
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      Viewing <strong>${selectedDate.toLocaleDateString('default', { weekday: 'short', month: 'short', day: 'numeric' })}</strong> record
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Viewing <strong>${selectedDate.toLocaleDateString('default', { weekday: 'short', month: 'short', day: 'numeric' })}</strong> (read-only · only today can be updated)
     `;
-        document.getElementById('resetDayBtnText').textContent = `Reset ${selectedDate.toLocaleDateString('default', { weekday: 'short', day: 'numeric' })}`;
+        resetBtn.style.display = 'none';
       } else {
         pastNotice.style.display = 'none';
+        resetBtn.style.display = 'inline-flex';
         document.getElementById('resetDayBtnText').textContent = 'Reset today';
       }
 
       // Load day state
       const dayState = loadDailyStateForDate(selectedDateKey);
-      const doneCount = DAILY_TASKS.filter((_, i) => dayState[`d${i}`]).length;
-      const total = DAILY_TASKS.length;
-      const pct = Math.round((doneCount / total) * 100);
+      const total = habits.length;
+      const doneCount = habits.filter(h => !!dayState[h.id]).length;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
 
       document.getElementById('dailyProgressFill').style.width = pct + '%';
-      document.getElementById('dailyProgressLabel').textContent = `${doneCount} of ${total} goals done · ${pct}%`;
+      document.getElementById('dailyProgressLabel').textContent = `${doneCount} of ${total} habits done · ${pct}%`;
+
+      if (total === 0) {
+        content.innerHTML = `<div class="empty-habits"><strong>No habits added yet</strong>Add your first daily habit below to start tracking.</div>`;
+        return;
+      }
+
+      if (isEditMode) {
+        content.insertAdjacentHTML('beforeend', renderEditModeBannerHtml());
+        content.querySelector('#inlineDoneEditBtn').addEventListener('click', () => setEditMode(false));
+      }
 
       const weekDiv = document.createElement('div');
       weekDiv.className = 'week';
       const ul = document.createElement('ul');
 
-      DAILY_TASKS.forEach((task, i) => {
-        const id = `d${i}`;
+      habits.forEach((habit, idx) => {
         const li = document.createElement('li');
-        const checked = !!dayState[id];
+        li.className = 'habit-item-row';
+        li.dataset.index = String(idx);
+        const checked = !!dayState[habit.id];
+        const safeName = escapeHtml(habit.name);
+        const inputId = `chk_${habit.id}`;
+        const canCheck = isToday && !isEditMode;
+
         li.innerHTML = `
-      <label>
-        <input type="checkbox" id="${id}" ${checked ? 'checked' : ''}>
+      ${isEditMode ? `<span class="habit-drag-handle" title="Drag to reorder" aria-hidden="true">${getDragHandleIconHtml()}</span>` : ''}
+      <label for="${escapeHtml(inputId)}" class="${canCheck ? '' : 'is-readonly'}" title="${isToday ? '' : 'Locked: only today can be updated'}">
+        <input type="checkbox" id="${escapeHtml(inputId)}" ${checked ? 'checked' : ''} ${canCheck ? '' : 'disabled'}>
         <span class="box box-daily">
           <svg viewBox="0 0 24 24" fill="none" stroke="#0b0b0c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
         </span>
-        <span class="task">${task}</span>
+        <span class="task">${safeName}</span>
       </label>
+      ${isEditMode ? getEditActionButtonsHtml(safeName, habit.id, idx, total) : ''}
     `;
         ul.appendChild(li);
-        li.querySelector('input').addEventListener('change', (e) => {
-          dayState[id] = e.target.checked;
-          saveDailyStateForDate(selectedDateKey, dayState);
-          renderChecklistView();
-          renderWeekStrip();
-          renderTrackerMatrix();
-          updateStreakDisplay();
+
+        li.querySelector('input[type="checkbox"]').addEventListener('change', (e) => {
+          if (!toggleHabitForDate(selectedDateKey, habit.id, e.target.checked)) {
+            e.target.checked = checked;
+          }
         });
       });
 
       weekDiv.appendChild(ul);
       content.appendChild(weekDiv);
+      if (isEditMode) {
+        bindHabitEditListEvents(ul, 'li.habit-item-row', '.task');
+      }
     }
 
     function renderTrackerMatrix() {
       const weekDates = getDatesForWeek(weekOffset);
-      const table = document.getElementById('trackerMatrixTable');
+      const wrap = document.getElementById('trackerTableWrap');
       const todayKey = getTodayKey();
 
       // Load state for all 7 days of the week
@@ -1397,50 +2411,95 @@
           key,
           date: d,
           state: loadDailyStateForDate(key),
-          isToday: key === todayKey
+          isToday: key === todayKey,
+          isSelected: key === selectedDateKey
         };
       });
 
-      // Calculate totals
-      let totalPossible = DAILY_TASKS.length * 7;
+      const totalHabits = habits.length;
+      const totalPossible = totalHabits * 7;
       let totalDoneInWeek = 0;
       const dayDoneTotals = weekStates.map(ws => {
-        const count = DAILY_TASKS.filter((_, ti) => ws.state[`d${ti}`]).length;
+        const count = habits.filter(h => !!ws.state[h.id]).length;
         totalDoneInWeek += count;
         return count;
       });
 
-      const weekPct = Math.round((totalDoneInWeek / totalPossible) * 100);
+      const weekPct = totalPossible > 0 ? Math.round((totalDoneInWeek / totalPossible) * 100) : 0;
       document.getElementById('matrixWeekProgress').textContent = `${weekPct}%`;
       document.getElementById('matrixDoneCount').textContent = `${totalDoneInWeek}/${totalPossible}`;
 
-      let html = '<thead><tr><th>Goal / Routine</th>';
+      if (totalHabits === 0) {
+        wrap.innerHTML = `<div class="empty-habits"><strong>No habits tracked yet</strong>Use the input box below to add a habit and save it locally.</div>`;
+        return;
+      }
+
+      if (isEditMode) {
+        let editHtml = renderEditModeBannerHtml() + '<ul class="habit-edit-list" id="trackerEditList">';
+        habits.forEach((habit, idx) => {
+          const safeName = escapeHtml(habit.name);
+          editHtml += `
+            <li class="habit-edit-item" data-index="${idx}">
+              <span class="habit-drag-handle" title="Drag to reorder" aria-hidden="true">${getDragHandleIconHtml()}</span>
+              <span class="habit-edit-name" title="${safeName}">${safeName}</span>
+              ${getEditActionButtonsHtml(safeName, habit.id, idx, totalHabits)}
+            </li>
+          `;
+        });
+        editHtml += '</ul>';
+        wrap.innerHTML = editHtml;
+        wrap.querySelector('#inlineDoneEditBtn').addEventListener('click', () => setEditMode(false));
+        bindHabitEditListEvents(wrap.querySelector('#trackerEditList'), 'li.habit-edit-item', '.habit-edit-name');
+        return;
+      }
+
+      wrap.innerHTML = `<table class="tracker-table" id="trackerMatrixTable"></table>`;
+      const table = document.getElementById('trackerMatrixTable');
+
+      let html = `<colgroup>
+        <col class="col-habit">
+        ${weekStates.map(() => '<col class="col-day">').join('')}
+        <col class="col-streak">
+        <col class="col-week">
+      </colgroup>`;
+      html += '<thead><tr><th>Habit</th>';
       weekStates.forEach((ws, i) => {
+        const colCls = ws.isSelected ? 'tracker-col-selected' : '';
         html += `
-      <th class="tracker-th-day ${ws.isToday ? 'is-today' : ''}">
+      <th class="tracker-th-day ${ws.isToday ? 'is-today' : ''} ${colCls}">
         <div>${DAY_NAMES[i]}</div>
         <div class="tracker-th-num">${ws.date.getDate()}</div>
       </th>
     `;
       });
-      html += '<th>Rate</th></tr></thead><tbody>';
+      html += '<th>Streak</th><th>Week</th></tr></thead><tbody>';
 
-      // Task rows
-      DAILY_TASKS.forEach((task, ti) => {
+      // Habit rows (clean, no horizontal overflow)
+      habits.forEach((habit) => {
         let taskDoneDays = 0;
-        html += `<tr><td>${task}</td>`;
+        const safeName = escapeHtml(habit.name);
+        const habitStreak = calculateHabitStreak(habit.id);
+
+        html += `<tr><td><span class="habit-name-text" title="${safeName}">${safeName}</span></td>`;
+
         weekStates.forEach((ws) => {
-          const isChecked = !!ws.state[`d${ti}`];
+          const isChecked = !!ws.state[habit.id];
           if (isChecked) taskDoneDays++;
+          const colCls = ws.isSelected ? 'tracker-col-selected' : '';
+          const lockedCls = ws.isToday ? '' : 'locked';
+          const statusTitle = ws.isToday
+            ? (isChecked ? 'Done' : 'Not done')
+            : `${isChecked ? 'Done' : 'Not done'} (Locked: only today can be updated)`;
           html += `
-        <td>
+        <td class="${colCls}">
           <button
             type="button"
-            class="tracker-cell-btn ${isChecked ? 'checked' : ''}"
+            class="tracker-cell-btn ${isChecked ? 'checked' : ''} ${lockedCls}"
             data-date="${ws.key}"
-            data-task="${ti}"
-            title="${task} - ${DAY_NAMES[(ws.date.getDay() + 6) % 7]} ${ws.date.getDate()}: ${isChecked ? 'Done' : 'Not done'}"
-            aria-label="${task} on ${ws.key}"
+            data-habit="${escapeHtml(habit.id)}"
+            ${ws.isToday ? '' : 'disabled aria-disabled="true"'}
+            title="${safeName} - ${DAY_NAMES[(ws.date.getDay() + 6) % 7]} ${ws.date.getDate()}: ${statusTitle}"
+            aria-label="${safeName} on ${ws.key}${ws.isToday ? '' : ' (read-only)'}"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
@@ -1449,113 +2508,322 @@
         </td>
       `;
         });
-        const taskRatePct = Math.round((taskDoneDays / 7) * 100);
+
+        html += `<td><span class="habit-streak-pill ${habitStreak > 0 ? 'active' : ''}">${habitStreak}d${habitStreak > 0 ? ' 🔥' : ''}</span></td>`;
         html += `<td>${taskDoneDays}/7</td></tr>`;
       });
 
       // Daily totals summary footer row
-      html += '<tr><th>Completed</th>';
-      dayDoneTotals.forEach((done) => {
-        html += `<td class="tracker-footer-total">${done}/${DAILY_TASKS.length}</td>`;
+      html += '<tr><th>Done</th>';
+      dayDoneTotals.forEach((done, idx) => {
+        const colCls = weekStates[idx].isSelected ? 'tracker-col-selected' : '';
+        html += `<td class="tracker-footer-total ${colCls}">${done}/${totalHabits}</td>`;
       });
-      html += `<td class="tracker-footer-total">${totalDoneInWeek}/${totalPossible}</td></tr></tbody>`;
+      html += `<td class="tracker-footer-total">—</td><td class="tracker-footer-total">${totalDoneInWeek}/${totalPossible}</td></tr></tbody>`;
 
       table.innerHTML = html;
 
-      // Add click listeners to tracker cells
+      // Click listeners for tracker cells (only today is editable)
       table.querySelectorAll('.tracker-cell-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const dateKey = btn.dataset.date;
-          const taskIndex = btn.dataset.task;
-          const stateObj = loadDailyStateForDate(dateKey);
-          stateObj[`d${taskIndex}`] = !stateObj[`d${taskIndex}`];
-          saveDailyStateForDate(dateKey, stateObj);
-
-          renderWeekStrip();
-          if (selectedDateKey === dateKey) {
-            renderChecklistView();
-          }
-          renderTrackerMatrix();
-          updateStreakDisplay();
+          toggleHabitForDate(btn.dataset.date, btn.dataset.habit);
         });
       });
     }
+
+    // Add habit form submit
+    document.getElementById('addHabitForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newHabitInput');
+      if (addHabit(input.value)) {
+        input.value = '';
+        input.focus();
+      }
+    });
+
+    // Toggle Edit mode for rearranging, renaming, and deleting habits
+    document.getElementById('editHabitsBtn').addEventListener('click', () => {
+      setEditMode(!isEditMode);
+    });
+
+    // Undo deleted habit or task
+    document.getElementById('habitUndoBtn').addEventListener('click', () => {
+      restoreLastDeleted();
+    });
 
     // Navigation event listeners
     document.getElementById('prevWeekBtn').addEventListener('click', () => {
       weekOffset--;
       const weekDates = getDatesForWeek(weekOffset);
       selectedDateKey = formatDateKey(weekDates[0]);
-      renderWeekStrip();
-      renderChecklistView();
-      renderTrackerMatrix();
+      renderAllHabitViews();
     });
 
     document.getElementById('nextWeekBtn').addEventListener('click', () => {
       weekOffset++;
       const weekDates = getDatesForWeek(weekOffset);
       selectedDateKey = formatDateKey(weekDates[0]);
-      renderWeekStrip();
-      renderChecklistView();
-      renderTrackerMatrix();
+      renderAllHabitViews();
     });
 
     document.getElementById('todayWeekBtn').addEventListener('click', () => {
       weekOffset = 0;
       selectedDateKey = getTodayKey();
-      renderWeekStrip();
-      renderChecklistView();
-      renderTrackerMatrix();
+      renderAllHabitViews();
     });
 
     document.getElementById('jumpToTodayBtn').addEventListener('click', () => {
       weekOffset = 0;
       selectedDateKey = getTodayKey();
-      renderWeekStrip();
-      renderChecklistView();
-      renderTrackerMatrix();
+      renderAllHabitViews();
     });
 
-    // View switching (Daily Checklist vs Weekly Tracker)
-    document.getElementById('tabChecklistView').addEventListener('click', () => {
-      activeView = 'checklist';
-      document.getElementById('tabChecklistView').classList.add('active');
-      document.getElementById('tabTrackerView').classList.remove('active');
-      document.getElementById('checklistViewContainer').style.display = 'block';
-      document.getElementById('trackerViewContainer').style.display = 'none';
-    });
+    // View switching (Habit Tracker vs Daily Check-in)
+    function setActiveView(view) {
+      activeView = view;
+      const isTracker = view === 'tracker';
+      document.getElementById('tabTrackerView').classList.toggle('active', isTracker);
+      document.getElementById('tabTrackerView').setAttribute('aria-selected', String(isTracker));
+      document.getElementById('tabChecklistView').classList.toggle('active', !isTracker);
+      document.getElementById('tabChecklistView').setAttribute('aria-selected', String(!isTracker));
+      document.getElementById('trackerViewContainer').style.display = isTracker ? 'block' : 'none';
+      document.getElementById('checklistViewContainer').style.display = isTracker ? 'none' : 'block';
+      if (isTracker) {
+        renderTrackerMatrix();
+      } else {
+        renderChecklistView();
+      }
+    }
 
-    document.getElementById('tabTrackerView').addEventListener('click', () => {
-      activeView = 'tracker';
-      document.getElementById('tabTrackerView').classList.add('active');
-      document.getElementById('tabChecklistView').classList.remove('active');
-      document.getElementById('checklistViewContainer').style.display = 'none';
-      document.getElementById('trackerViewContainer').style.display = 'block';
-      renderTrackerMatrix();
-    });
+    document.getElementById('tabChecklistView').addEventListener('click', () => setActiveView('checklist'));
+    document.getElementById('tabTrackerView').addEventListener('click', () => setActiveView('tracker'));
 
-    // Reset selected day
+    // Reset today only
     document.getElementById('dailyResetBtn').addEventListener('click', () => {
+      if (!isEditableDate(selectedDateKey)) return;
       saveDailyStateForDate(selectedDateKey, {});
-      renderChecklistView();
-      renderWeekStrip();
-      renderTrackerMatrix();
-      updateStreakDisplay();
+      renderAllHabitViews();
+    });
+
+    // ==================== TO-DO LIST DATA & LOGIC ====================
+    const TODO_STORAGE_KEY = 'made-todo-list';
+    let todos = [];
+    let isTodoEditMode = false;
+    let draggedTodoIndex = null;
+
+    function loadTodos() {
+      try {
+        const raw = localStorage.getItem(TODO_STORAGE_KEY);
+        if (raw !== null) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            todos = parsed
+              .filter(t => t && typeof t.id === 'string' && typeof t.text === 'string' && t.text.trim())
+              .map(t => ({ id: t.id, text: t.text, done: !!t.done }));
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('Failed loading todos', e);
+      }
+      todos = [];
+    }
+
+    function saveTodos() {
+      try {
+        localStorage.setItem(TODO_STORAGE_KEY, JSON.stringify(todos));
+      } catch (e) {
+        console.error('Failed saving todos', e);
+      }
+    }
+
+    function addTodo(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return false;
+      const id = `t_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      todos.push({ id, text: trimmed, done: false });
+      saveTodos();
+      renderTodoList();
+      return true;
+    }
+
+    function toggleTodo(todoId, forcedValue) {
+      if (isTodoEditMode) return false;
+      const target = todos.find(t => t.id === todoId);
+      if (!target) return false;
+      target.done = forcedValue !== undefined ? !!forcedValue : !target.done;
+      saveTodos();
+      renderTodoList();
+      return true;
+    }
+
+    function renameTodo(todoId, newText) {
+      if (!isTodoEditMode) return false;
+      const trimmed = newText.trim();
+      if (!trimmed) return false;
+      const target = todos.find(t => t.id === todoId);
+      if (target && target.text !== trimmed) {
+        target.text = trimmed;
+        saveTodos();
+        renderTodoList();
+        return true;
+      }
+      return false;
+    }
+
+    function deleteTodo(todoId) {
+      if (!isTodoEditMode) return false;
+      const idx = todos.findIndex(t => t.id === todoId);
+      if (idx === -1) return false;
+      const [removed] = todos.splice(idx, 1);
+      saveTodos();
+      lastDeletedTodo = { todo: removed, index: idx };
+      lastDeletedKind = 'todo';
+      showUndoToast(`Removed "${removed.text}"`);
+      renderTodoList();
+      return true;
+    }
+
+    function moveTodo(fromIndex, toIndex) {
+      if (!isTodoEditMode) return false;
+      if (
+        fromIndex === toIndex ||
+        fromIndex < 0 ||
+        toIndex < 0 ||
+        fromIndex >= todos.length ||
+        toIndex >= todos.length
+      ) {
+        return false;
+      }
+      const [moved] = todos.splice(fromIndex, 1);
+      todos.splice(toIndex, 0, moved);
+      saveTodos();
+      renderTodoList();
+      return true;
+    }
+
+    function moveTodoById(todoId, delta) {
+      const idx = todos.findIndex(t => t.id === todoId);
+      if (idx === -1) return false;
+      return moveTodo(idx, idx + delta);
+    }
+
+    function setTodoEditMode(enabled) {
+      isTodoEditMode = !!enabled;
+      syncEditModeButton('editTodosBtn', 'editTodosBtnText', 'editTodosIcon', isTodoEditMode);
+      renderTodoList();
+    }
+
+    function renderTodoList() {
+      const content = document.getElementById('todoContent');
+      content.classList.remove('loading');
+      content.innerHTML = '';
+
+      const total = todos.length;
+      const doneCount = todos.filter(t => t.done).length;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+      document.getElementById('todoCountLabel').textContent = `${total} task${total === 1 ? '' : 's'}`;
+      document.getElementById('todoProgressFill').style.width = pct + '%';
+      document.getElementById('todoProgressLabel').textContent = `${doneCount} of ${total} tasks done · ${pct}%`;
+
+      if (total === 0) {
+        content.innerHTML = `<div class="empty-habits"><strong>No tasks yet</strong>Add a task below to keep track of what needs to get done.</div>`;
+        return;
+      }
+
+      if (isTodoEditMode) {
+        content.insertAdjacentHTML('beforeend', renderEditModeBannerHtml('inlineDoneTodoEditBtn'));
+        content.querySelector('#inlineDoneTodoEditBtn').addEventListener('click', () => setTodoEditMode(false));
+      }
+
+      const cardDiv = document.createElement('div');
+      cardDiv.className = 'week';
+      const ul = document.createElement('ul');
+
+      todos.forEach((todo, idx) => {
+        const li = document.createElement('li');
+        li.className = 'habit-item-row';
+        li.dataset.index = String(idx);
+        const safeText = escapeHtml(todo.text);
+        const inputId = `todo_${todo.id}`;
+        const canTick = !isTodoEditMode;
+
+        li.innerHTML = `
+          ${isTodoEditMode ? `<span class="habit-drag-handle" title="Drag to reorder" aria-hidden="true">${getDragHandleIconHtml()}</span>` : ''}
+          <label for="${escapeHtml(inputId)}" class="${canTick ? '' : 'is-readonly'}">
+            <input type="checkbox" id="${escapeHtml(inputId)}" ${todo.done ? 'checked' : ''} ${canTick ? '' : 'disabled'}>
+            <span class="box box-todo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0b0b0c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span class="task">${safeText}</span>
+          </label>
+          ${isTodoEditMode ? getEditActionButtonsHtml(safeText, todo.id, idx, total) : ''}
+        `;
+        ul.appendChild(li);
+
+        li.querySelector('input[type="checkbox"]').addEventListener('change', (e) => {
+          if (!toggleTodo(todo.id, e.target.checked)) {
+            e.target.checked = todo.done;
+          }
+        });
+      });
+
+      cardDiv.appendChild(ul);
+      content.appendChild(cardDiv);
+
+      if (isTodoEditMode) {
+        bindListEditEvents(ul, 'li.habit-item-row', '.task', {
+          onMoveById: moveTodoById,
+          onRenameStart: (id, textSpan) => {
+            const todo = todos.find(t => t.id === id);
+            if (!todo) return;
+            startInlineTextRename(
+              textSpan,
+              todo.text,
+              todo.text,
+              () => isTodoEditMode,
+              (val) => renameTodo(todo.id, val),
+              () => renderTodoList()
+            );
+          },
+          onDelete: deleteTodo,
+          onMove: moveTodo
+        });
+      }
+    }
+
+    document.getElementById('addTodoForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newTodoInput');
+      if (addTodo(input.value)) {
+        input.value = '';
+        input.focus();
+      }
+    });
+
+    document.getElementById('editTodosBtn').addEventListener('click', () => {
+      setTodoEditMode(!isTodoEditMode);
     });
 
     // ==================== INITIALIZATION ====================
     (function initApp() {
       selectedDateKey = getTodayKey();
+      loadHabits();
+      loadTodos();
 
       // Load and render monthly section
       loadState();
       renderMonthly();
 
-      // Render weekly & daily tracker section
-      renderWeekStrip();
-      renderChecklistView();
-      renderTrackerMatrix();
-      updateStreakDisplay();
+      // Render habit tracker section
+      setActiveView('tracker');
+      renderAllHabitViews();
+
+      // Render to-do list section
+      renderTodoList();
     })();
 
     // ==================== SERVICE WORKER ====================
